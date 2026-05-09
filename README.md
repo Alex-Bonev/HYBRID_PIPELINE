@@ -6,6 +6,8 @@ Fuses two depth estimators (metric model fine-tuned on underwater stereo data (F
 
 ## Setup
 
+Download the entire `checkpoints` folder from google drive and insert it in the root directory of this repo.
+
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r pipeline_2d_metric/requirements.txt opencv-python-headless
