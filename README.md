@@ -31,7 +31,7 @@ Default flag values are 2917.34, 2917.34, and mps, respectively.
 
 
 ## Outputs
-(written to `outputs/fused/<stem>/`):
+(written to `outputs/<stem>/`):
 
 | File | Description |
 |------|-------------|
@@ -55,8 +55,8 @@ Default flag values are 2917.34, 2917.34, and mps, respectively.
 All Flags:
 - `--input <path>` — image file or directory (processes all images inside).
 - `--output <path>` — output file (single) or directory (batch).
-- `--checkpoint <path>` — enhancement U-Net `.pth` (e.g. `checkpoints_2d/best.pth`).
-- `--depth-model <path>` — metric DAv2 `.pth` (default: `depth_anything_v2_metric_hypersim_vitb.pth`; use `checkpoints/dav2_metric_flsea_full/epoch_007.pth` for the FLSea-finetuned backbone).
+- `--checkpoint <path>` — enhancement U-Net `.pth` (e.g. `checkpoints/pipeline_2d/best.pth`).
+- `--depth-model <path>` — metric DAv2 `.pth` (default: `checkpoints/depth_anything_v2_metric_hypersim_vitb.pth`; use `checkpoints/dav2_metric_flsea_full/epoch_007.pth` for the FLSea-finetuned backbone).
 - `--depth-encoder vits|vitb|vitl|vitg` — encoder size; must match the `.pth` (default `vitb`).
 - `--depth-max` — max depth in metres; must match checkpoint training (default `20.0`).
 - `--fuse-relative` — enable hybrid fusion.
@@ -75,7 +75,7 @@ All Flags:
 .venv/bin/python -m pipeline_2d_metric.infer \
     --input custom_images/Fish_laser.JPG \
     --output outputs/Fish_laser_fused.png \
-    --checkpoint checkpoints_2d/best.pth \
+    --checkpoint checkpoints/pipeline_2d/best.pth \
     --depth-model checkpoints/dav2_metric_flsea_full/epoch_007.pth \
     --fuse-relative \
     --save-metric \
@@ -85,14 +85,14 @@ All Flags:
 .venv/bin/python -m pipeline_2d_metric.infer \
     --input custom_images/Fish_laser.JPG \
     --output outputs/Fish_laser_metric.png \
-    --checkpoint checkpoints_2d/best.pth \
+    --checkpoint checkpoints/pipeline_2d/best.pth \
     --save-metric
 
 # Batch mode (every image in the folder)
 .venv/bin/python -m pipeline_2d_metric.infer \
     --input custom_images/ \
     --output outputs/batch/ \
-    --checkpoint checkpoints_2d/best.pth \
+    --checkpoint checkpoints/pipeline_2d/best.pth \
     --fuse-relative \
     --save-metric
 ```
@@ -122,7 +122,7 @@ Flags:
 .venv/bin/python -m pipeline_2d_metric.infer \
     --input custom_images/Fish_laser.JPG \
     --output outputs/Fish_laser_fused.png \
-    --checkpoint checkpoints_2d/best.pth \
+    --checkpoint checkpoints/pipeline_2d/best.pth \
     --depth-model checkpoints/dav2_metric_flsea_full/epoch_007.pth \
     --fuse-relative --save-metric --device mps
 

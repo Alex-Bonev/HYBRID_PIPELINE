@@ -34,7 +34,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--depth-model", type=str, default=str(DEFAULT_LOCAL_METRIC_CHECKPOINT),
         help="path to a local DAv2 metric .pth (default: "
-             "depth_anything_v2_metric_hypersim_vitb.pth in repo root)",
+             "checkpoints/depth_anything_v2_metric_hypersim_vitb.pth)",
     )
     p.add_argument(
         "--depth-encoder", default=DEFAULT_ENCODER, choices=["vits", "vitb", "vitl", "vitg"],

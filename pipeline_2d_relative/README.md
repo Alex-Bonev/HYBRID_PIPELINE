@@ -26,7 +26,7 @@ Full run on MPS (Apple Silicon):
 ```bash
 ./.venv/bin/python -m pipeline_2d_relative.train \
   --data-root pngdata \
-  --output-dir checkpoints_2d \
+  --output-dir checkpoints/pipeline_2d \
   --epochs 200 --batch-size 4 --patch-size 256 \
   --device mps
 ```
@@ -34,10 +34,10 @@ Full run on MPS (Apple Silicon):
 Resume:
 ```bash
 ./.venv/bin/python -m pipeline_2d_relative.train \
-  --resume checkpoints_2d/latest.pth --epochs 200 --device mps
+  --resume checkpoints/pipeline_2d/latest.pth --epochs 200 --device mps
 ```
 
-Checkpoints land in `checkpoints_2d/{best.pth, latest.pth, args.json, training_log.jsonl}`.
+Checkpoints land in `checkpoints/pipeline_2d/{best.pth, latest.pth, args.json, training_log.jsonl}`.
 `best.pth` tracks best validation PSNR.
 
 ## Infer
@@ -45,7 +45,7 @@ Checkpoints land in `checkpoints_2d/{best.pth, latest.pth, args.json, training_l
 Single image:
 ```bash
 ./.venv/bin/python -m pipeline_2d_relative.infer \
-  --checkpoint checkpoints_2d/best.pth \
+  --checkpoint checkpoints/pipeline_2d/best.pth \
   --input path/to/image.png \
   --output path/to/enhanced.png \
   --save-depth \
@@ -55,7 +55,7 @@ Single image:
 Directory:
 ```bash
 ./.venv/bin/python -m pipeline_2d_relative.infer \
-  --checkpoint checkpoints_2d/best.pth \
+  --checkpoint checkpoints/pipeline_2d/best.pth \
   --input path/to/dir --output path/to/out_dir --device mps
 ```
 
@@ -64,7 +64,7 @@ Directory:
 ```bash
 ./.venv/bin/python -m pipeline_2d_relative.evaluate \
   --data-root pngdata --split valid \
-  --checkpoint checkpoints_2d/best.pth \
+  --checkpoint checkpoints/pipeline_2d/best.pth \
   --output-json outputs/eval_2d.json \
   --device mps
 ```
@@ -76,7 +76,7 @@ Reports `mean_in_psnr`, `mean_out_psnr`, `delta_psnr`, `mean_out_ssim`, and per-
 ```bash
 ./.venv/bin/python -m pipeline_2d_relative.visualize \
   --data-root pngdata --split valid \
-  --checkpoint checkpoints_2d/best.pth \
+  --checkpoint checkpoints/pipeline_2d/best.pth \
   --out-root outputs/2d_viz --device mps
 ```
 

@@ -25,7 +25,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--data-root", type=str, default="pngdata")
     p.add_argument("--train-split", type=str, default="train")
     p.add_argument("--val-split", type=str, default="valid")
-    p.add_argument("--output-dir", type=str, default="checkpoints_2d")
+    p.add_argument("--output-dir", type=str, default="checkpoints/pipeline_2d")
     p.add_argument("--resume", type=str, default=None)
     p.add_argument("--resize-w", type=int, default=640)
     p.add_argument("--resize-h", type=int, default=360)

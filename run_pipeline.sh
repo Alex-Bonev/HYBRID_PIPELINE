@@ -43,7 +43,7 @@ echo "==> Running inference on $INPUT"
 .venv/bin/python -m pipeline_2d_metric.infer \
     --input "$INPUT" \
     --output "$FUSED_PNG" \
-    --checkpoint checkpoints_2d/best.pth \
+    --checkpoint checkpoints/pipeline_2d/best.pth \
     --fuse-relative \
     --save-metric \
     --depth-model checkpoints/dav2_metric_flsea_full/epoch_007.pth \

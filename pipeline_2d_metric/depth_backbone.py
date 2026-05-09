@@ -41,6 +41,7 @@ from depth_anything_v2.dpt import DepthAnythingV2  # noqa: E402
 # --- Defaults. ----------------------------------------------------------------
 DEFAULT_LOCAL_METRIC_CHECKPOINT = (
     Path(__file__).resolve().parent.parent
+    / "checkpoints"
     / "depth_anything_v2_metric_hypersim_vitb.pth"
 )
 DEFAULT_ENCODER = "vitb"
