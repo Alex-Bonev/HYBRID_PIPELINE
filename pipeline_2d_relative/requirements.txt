@@ -1,0 +1,13 @@
+torch>=2.1
+torchvision>=0.16
+transformers>=4.48,<4.50
+tokenizers>=0.21,<0.22
+lpips==0.1.4
+pytorch-msssim==1.0.0
+pytest==8.3.4
+tqdm==4.67.1
+numpy
+Pillow
+# depth_finetune extras
+h5py>=3.0
+requests>=2.28

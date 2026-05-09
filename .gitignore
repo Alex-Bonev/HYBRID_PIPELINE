@@ -1,0 +1,19 @@
+.DS_Store
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.log
+
+# Generated pipeline outputs
+outputs/
+
+# Large model checkpoints / weights
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Large generated artifacts
+*.npy
+*.ply
